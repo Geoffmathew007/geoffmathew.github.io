@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>My Simple App</title>
+  <title>My Confessions</title>
   <style>
     body { font-family: system-ui, Arial; max-width: 720px; margin: 40px auto; padding: 0 16px; }
     header { display:flex; align-items:center; gap:12px; }
@@ -14,12 +14,12 @@
 </head>
 <body>
   <header>
-    <h1>My Simple App</h1>
+    <h1>My Confessions</h1>
   </header>
 
   <section class="card">
-    <h3>Share a note with friends</h3>
-    <textarea id="note" placeholder="Write something..."></textarea>
+    <h3>Share with close friends</h3>
+    <textarea id="note" placeholder="Don't hesitate. Just Write something..."></textarea>
     <button id="post">Post</button>
   </section>
 
@@ -42,7 +42,7 @@
 
     postBtn.onclick = ()=>{
       const text = noteEl.value.trim();
-      if(!text) return alert('Write something first');
+      if(!text) return alert('Write something first, Machaa');
       const items = JSON.parse(localStorage.getItem('myapp.feed')||'[]');
       items.unshift({ text, when: new Date().toLocaleString() });
       localStorage.setItem('myapp.feed', JSON.stringify(items.slice(0,50)));
