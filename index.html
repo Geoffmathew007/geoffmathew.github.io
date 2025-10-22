@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Simple App</title>
+  <style>
+    body { font-family: system-ui, Arial; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    header { display:flex; align-items:center; gap:12px; }
+    h1 { margin:0; }
+    .card { border:1px solid #eee; padding:12px; margin:12px 0; border-radius:8px; }
+    input, button, textarea { font-size:16px; padding:8px; width:100%; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Simple App</h1>
+  </header>
+
+  <section class="card">
+    <h3>Share a note with friends</h3>
+    <textarea id="note" placeholder="Write something..."></textarea>
+    <button id="post">Post</button>
+  </section>
+
+  <section id="feed"></section>
+
+  <script>
+    // Simple local-storage based "shared" feed (works per-user; to share live you'd use Replit or Glitch)
+    const postBtn = document.getElementById('post');
+    const noteEl = document.getElementById('note');
+    const feed = document.getElementById('feed');
+
+    function render(){
+      const items = JSON.parse(localStorage.getItem('myapp.feed')||'[]');
+      feed.innerHTML = items.map(it=>`
+        <div class="card"><strong>${escapeHtml(it.when)}</strong><p>${escapeHtml(it.text)}</p></div>
+      `).join('');
+    }
+
+    function escapeHtml(s){ return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    postBtn.onclick = ()=>{
+      const text = noteEl.value.trim();
+      if(!text) return alert('Write something first');
+      const items = JSON.parse(localStorage.getItem('myapp.feed')||'[]');
+      items.unshift({ text, when: new Date().toLocaleString() });
+      localStorage.setItem('myapp.feed', JSON.stringify(items.slice(0,50)));
+      noteEl.value = '';
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
